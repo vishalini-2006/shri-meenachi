@@ -1,0 +1,9 @@
+Options -MultiViews
+RewriteEngine On
+
+# If the requested file/folder exists, serve it as-is
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Everything else goes to index.html in this folder (React Router handles the route)
+RewriteRule . index.html [L]

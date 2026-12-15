@@ -1,0 +1,97 @@
+/* ============================================================
+   Dashboard-specific styles: stat cards, charts, tables
+   ============================================================ */
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -42px; right: -42px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    transition: var(--transition);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+    border-radius: 0 6px 6px 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+}
+.stat-card:hover::after { transform: scale(1.35); }
+
+.stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.stat-value { font-size: 27px; font-weight: 800; color: var(--ink); line-height: 1.1; letter-spacing: -.4px; }
+.stat-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.stat-foot { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 8px; }
+
+/* ---------- Chart areas ---------- */
+.chart-body { position: relative; padding-top: 8px; }
+#monthlyChart, #trendChart { height: 300px !important; }
+#serviceChart, #reportServiceChart { height: 230px !important; }
+
+.chart-legend-custom { display: flex; gap: 18px; justify-content: center; }
+.chart-legend-custom span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.chart-legend-custom b { color: var(--ink); }
+
+/* ---------- Status bars ---------- */
+.status-bar-row .progress.thin { background: var(--border-soft); border-radius: 10px; }
+.status-bar-row .progress-bar { border-radius: 10px; transition: width 1s ease; }
+
+/* ---------- Dashboard table ---------- */
+.table-dash thead th {
+    background: var(--bg) !important;
+    color: var(--muted) !important;
+    font-size: 11px;
+}
+.table-dash tbody tr:hover { background: var(--teal-softer); }
+
+/* ---------- Report table ---------- */
+.table-report thead th { background: var(--bg) !important; color: var(--muted) !important; font-size: 11px; }
+
+.trend-mini { display: inline-block; width: 90px; height: 7px; background: var(--border-soft); border-radius: 10px; overflow: hidden; vertical-align: middle; }
+.trend-bar { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-light)); border-radius: 10px; }
+
+/* ---------- Profile ---------- */
+.profile-avatar-wrap { position: relative; display: inline-block; }
+.profile-avatar {
+    width: 118px; height: 118px; border-radius: 50%; object-fit: cover;
+    border: 4px solid #fff; box-shadow: 0 8px 24px rgba(15, 118, 110, .25);
+}
+.profile-status {
+    position: absolute; bottom: 8px; right: 8px;
+    color: #22C55E; font-size: 16px; filter: drop-shadow(0 0 4px rgba(34,197,94,.6));
+}
+
+/* ---------- Responsive stat cards ---------- */
+@media (max-width: 575.98px) {
+    .stat-value { font-size: 22px; }
+    .stat-icon { width: 38px; height: 38px; font-size: 15px; }
+}
